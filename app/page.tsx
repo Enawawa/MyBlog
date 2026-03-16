@@ -1,197 +1,217 @@
 import Link from "next/link";
-import Image from "next/image";
+import ArticlePreviewCard from "@/components/studio/ArticlePreviewCard";
+import DeskCard from "@/components/studio/DeskCard";
+import RandomArticleButton from "@/components/studio/RandomArticleButton";
+import RandomThoughtButton from "@/components/studio/RandomThoughtButton";
+import {
+  bookmarkShelf,
+  failureLog,
+  nowStatus,
+  recentExperiments,
+  studioArticles,
+  thinkingSignals,
+  tinyIdeas,
+} from "@/lib/studio-content";
+
+const featured = studioArticles.slice(0, 4);
+
+const deskRooms = [
+  {
+    title: "Tools Room",
+    icon: "📋",
+    href: "/clipboard",
+    desc: "共享剪贴板 · 实时同步文本与图片。",
+  },
+  {
+    title: "Play Room",
+    icon: "🎮",
+    href: "/game",
+    desc: "飞跃小鸟 · 用节奏重启注意力。",
+  },
+  {
+    title: "Poetry Room",
+    icon: "📜",
+    href: "/nonsense-poetry",
+    desc: "废话文学生成器 · 荒诞与幽默的练习场。",
+  },
+  {
+    title: "Inspiration Shelf",
+    icon: "✦",
+    href: "/trending.html",
+    desc: "设计灵感收集页 · 常看常新。",
+  },
+];
 
 export default function Home() {
   return (
-    <main>
-      {/* Hero Banner */}
-      <section className="relative h-[calc(100vh-4rem)] flex flex-col items-center justify-center overflow-hidden">
-        <div className="absolute inset-0 z-0">
-          <Image
-            src="/banner.png"
-            alt="banner"
-            fill
-            className="object-cover"
-            priority
-          />
-          <div className="absolute inset-0 bg-black/30" />
-        </div>
-        <div className="relative z-10 text-center">
-          <h1 className="text-5xl md:text-7xl font-bold text-white mb-4 drop-shadow-lg">
-            人生是旷野，不是轨道
-          </h1>
-          <p className="text-lg text-white/80">怎么着都能活</p>
-        </div>
-      </section>
-
-      {/* Blog Cards */}
-      <section className="max-w-5xl mx-auto px-6 py-20">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          <Link href="/daily" className="group">
-            <div className="glass rounded-2xl overflow-hidden glass-hover">
-              <div className="relative aspect-[4/3]">
-                <Image
-                  src="/images/p1.webp"
-                  alt="日常小记"
-                  fill
-                  className="object-cover group-hover:scale-105 transition-transform duration-500"
-                />
-              </div>
-              <div className="p-5">
-                <h3 className="text-lg font-semibold text-slate-200">日常小记</h3>
-                <p className="text-sm text-slate-500 mt-1">生活里的碎碎念</p>
-              </div>
-            </div>
-          </Link>
-
-          <Link href="/thoughts" className="group">
-            <div className="glass rounded-2xl overflow-hidden glass-hover">
-              <div className="relative aspect-[4/3]">
-                <Image
-                  src="/images/p2.webp"
-                  alt="碎片感受"
-                  fill
-                  className="object-cover group-hover:scale-105 transition-transform duration-500"
-                />
-              </div>
-              <div className="p-5">
-                <h3 className="text-lg font-semibold text-slate-200">碎片感受</h3>
-                <p className="text-sm text-slate-500 mt-1">片刻的感悟与思绪</p>
-              </div>
-            </div>
-          </Link>
-
-          <Link href="/nonsense-poetry" className="group">
-            <div className="glass rounded-2xl overflow-hidden glass-hover border-rose-500/20">
-              <div className="relative aspect-[4/3] bg-gradient-to-br from-rose-600/20 to-pink-600/20 flex items-center justify-center">
-                <span className="text-6xl">📜</span>
-              </div>
-              <div className="p-5">
-                <h3 className="text-lg font-semibold text-rose-400">废话文学</h3>
-                <p className="text-sm text-slate-500 mt-1">
-                  打工人废话诗生成器
-                </p>
-              </div>
-            </div>
-          </Link>
-
-          <Link href="/clipboard" className="group">
-            <div className="glass rounded-2xl overflow-hidden glass-hover border-indigo-500/20">
-              <div className="relative aspect-[4/3] bg-gradient-to-br from-indigo-600/20 to-purple-600/20 flex items-center justify-center">
-                <span className="text-6xl">📋</span>
-              </div>
-              <div className="p-5">
-                <h3 className="text-lg font-semibold text-indigo-400">共享剪贴板</h3>
-                <p className="text-sm text-slate-500 mt-1">
-                  创建房间，粘贴即分享
-                </p>
-              </div>
-            </div>
-          </Link>
-
-          <Link href="/game" className="group">
-            <div className="glass rounded-2xl overflow-hidden glass-hover border-amber-500/20">
-              <div className="relative aspect-[4/3] bg-gradient-to-br from-amber-600/20 to-orange-600/20 flex items-center justify-center">
-                <span className="text-6xl">🎮</span>
-              </div>
-              <div className="p-5">
-                <h3 className="text-lg font-semibold text-amber-400">飞跃小鸟</h3>
-                <p className="text-sm text-slate-500 mt-1">
-                  刺激的竞速小游戏，点击即玩
-                </p>
-              </div>
-            </div>
-          </Link>
-
-          <a href="/trending.html" className="group">
-            <div className="glass rounded-2xl overflow-hidden glass-hover border-emerald-500/20">
-              <div className="relative aspect-[4/3] bg-gradient-to-br from-emerald-600/20 to-teal-600/20 flex items-center justify-center">
-                <span className="text-6xl">✦</span>
-              </div>
-              <div className="p-5">
-                <h3 className="text-lg font-semibold text-emerald-400">设计灵感</h3>
-                <p className="text-sm text-slate-500 mt-1">
-                  精选设计产品与创意推荐
-                </p>
-              </div>
-            </div>
-          </a>
-        </div>
-      </section>
-
-      {/* 3D Game Section */}
-      <section id="games" className="py-20 px-6">
-        <div className="max-w-5xl mx-auto">
-          <h2 className="text-3xl md:text-4xl font-bold text-center mb-3">
-            <span className="gradient-text">🎮 3D 游戏空间</span>
-          </h2>
-          <p className="text-center text-slate-500 text-sm mb-12">
-            基于 WebGL 引擎打造，畅玩精美 3D 小游戏
+    <main className="pb-20">
+      <section className="mx-auto max-w-6xl px-4 pt-10 md:px-6 md:pt-14">
+        <div className="desk-panel bg-desk-noise p-6 md:p-8">
+          <p className="mb-3 text-xs uppercase tracking-[0.28em] text-slate-400">
+            Creative Desk · Personal Lab
           </p>
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
-            <a href="/games/stack-tower.html" className="group block">
-              <div className="glass rounded-2xl overflow-hidden glass-hover border-purple-500/20">
-                <div className="relative aspect-[4/3] bg-gradient-to-br from-purple-600/30 to-indigo-600/30 flex items-center justify-center">
-                  <span className="text-5xl md:text-6xl group-hover:scale-110 transition-transform duration-300">🏗️</span>
-                </div>
-                <div className="p-4">
-                  <h3 className="text-base font-semibold text-purple-400">堆叠方块</h3>
-                  <p className="text-xs text-slate-500 mt-1">策略 · 休闲</p>
-                </div>
-              </div>
-            </a>
-            <a href="/games/flappy-flight.html" className="group block">
-              <div className="glass rounded-2xl overflow-hidden glass-hover border-cyan-500/20">
-                <div className="relative aspect-[4/3] bg-gradient-to-br from-cyan-600/30 to-blue-800/30 flex items-center justify-center">
-                  <span className="text-5xl md:text-6xl group-hover:scale-110 transition-transform duration-300">🚀</span>
-                </div>
-                <div className="p-4">
-                  <h3 className="text-base font-semibold text-cyan-400">飞跃障碍</h3>
-                  <p className="text-xs text-slate-500 mt-1">动作 · 敏捷</p>
-                </div>
-              </div>
-            </a>
-            <a href="/games/racing-drift.html" className="group block">
-              <div className="glass rounded-2xl overflow-hidden glass-hover border-orange-500/20">
-                <div className="relative aspect-[4/3] bg-gradient-to-br from-orange-600/30 to-red-800/30 flex items-center justify-center">
-                  <span className="text-5xl md:text-6xl group-hover:scale-110 transition-transform duration-300">🏎️</span>
-                </div>
-                <div className="p-4">
-                  <h3 className="text-base font-semibold text-orange-400">极速漂移</h3>
-                  <p className="text-xs text-slate-500 mt-1">竞速 · 闪避</p>
-                </div>
-              </div>
-            </a>
-            <a href="/games/rhythm-bounce.html" className="group block">
-              <div className="glass rounded-2xl overflow-hidden glass-hover border-pink-500/20">
-                <div className="relative aspect-[4/3] bg-gradient-to-br from-pink-600/30 to-purple-800/30 flex items-center justify-center">
-                  <span className="text-5xl md:text-6xl group-hover:scale-110 transition-transform duration-300">🎵</span>
-                </div>
-                <div className="p-4">
-                  <h3 className="text-base font-semibold text-pink-400">节奏弹跳</h3>
-                  <p className="text-xs text-slate-500 mt-1">节奏 · 跳跃</p>
-                </div>
-              </div>
-            </a>
-            <a href="/games/kitchen-defense.html" className="group block">
-              <div className="glass rounded-2xl overflow-hidden glass-hover border-amber-500/20">
-                <div className="relative aspect-[4/3] bg-gradient-to-br from-amber-600/30 to-red-700/30 flex items-center justify-center">
-                  <span className="text-5xl md:text-6xl group-hover:scale-110 transition-transform duration-300">🍳</span>
-                </div>
-                <div className="p-4">
-                  <h3 className="text-base font-semibold text-amber-400">后厨防线</h3>
-                  <p className="text-xs text-slate-500 mt-1">弹幕 · 肉鸽</p>
-                </div>
-              </div>
-            </a>
+          <h2 className="max-w-3xl text-3xl font-semibold leading-tight text-sheen md:text-5xl">
+            欢迎来到我的数字工作台：
+            <br className="hidden md:block" />
+            不是文章列表，而是思考现场。
+          </h2>
+          <p className="mt-5 max-w-2xl text-sm leading-7 text-slate-300 md:text-base">
+            这里像一张被摊开的桌面：正在进行的实验、刚写下的片段、失败记录、还没成熟的想法，
+            一起被摆在同一个空间里。
+          </p>
+          <div className="mt-6 flex flex-wrap items-center gap-3">
+            <RandomArticleButton
+              articles={studioArticles.map((article) => ({
+                slug: article.slug,
+                title: article.title,
+              }))}
+            />
+            <Link
+              href="/daily"
+              className="rounded-full border border-cyan-300/45 bg-cyan-400/10 px-4 py-2 text-sm font-medium text-cyan-100 transition hover:bg-cyan-400/20"
+            >
+              进入 Notes Room →
+            </Link>
           </div>
         </div>
       </section>
 
-      {/* Footer */}
-      <footer className="py-8 text-center text-slate-600 text-sm border-t border-white/5">
-        <p>Copyright &copy; 2024 Double All Rights Reserved.</p>
-      </footer>
+      <section className="mx-auto mt-10 grid max-w-6xl gap-6 px-4 md:grid-cols-12 md:px-6">
+        <div className="space-y-4 md:col-span-7">
+          <p className="text-xs uppercase tracking-[0.24em] text-slate-400">
+            Workbench / Recent Notes
+          </p>
+          <div className="grid gap-4 sm:grid-cols-2">
+            {featured.map((article, index) => (
+              <ArticlePreviewCard
+                key={article.slug}
+                article={article}
+                tilt={index % 3 === 0 ? "a" : index % 2 === 0 ? "b" : "none"}
+              />
+            ))}
+          </div>
+        </div>
+        <div className="space-y-4 md:col-span-5">
+          <DeskCard
+            title={nowStatus.title}
+            subtitle={nowStatus.subtitle}
+            badge="LIVE"
+            className="float-soft"
+          >
+            <ul className="space-y-2 text-sm leading-7 text-slate-200">
+              {nowStatus.lines.map((line) => (
+                <li key={line} className="flex items-start gap-2">
+                  <span className="mt-1 text-xs text-amber-300">✎</span>
+                  <span>{line}</span>
+                </li>
+              ))}
+            </ul>
+          </DeskCard>
+          <DeskCard title="What I’m Thinking" subtitle="随机抽一条思维线索" tilt="b">
+            <RandomThoughtButton thoughts={thinkingSignals} />
+          </DeskCard>
+        </div>
+      </section>
+
+      <section className="mx-auto mt-12 grid max-w-6xl gap-5 px-4 md:grid-cols-12 md:px-6">
+        <div className="desk-panel p-5 md:col-span-5">
+          <p className="mb-3 text-xs uppercase tracking-[0.24em] text-slate-400">
+            Recent Experiments
+          </p>
+          <div className="space-y-3">
+            {recentExperiments.map((experiment) => (
+              <div
+                key={experiment.title}
+                className="rounded-xl border border-white/10 bg-white/[0.03] p-3"
+              >
+                <div className="mb-1 flex items-center justify-between gap-2">
+                  <h3 className="text-sm font-medium text-slate-100">
+                    {experiment.title}
+                  </h3>
+                  <span className="text-xs text-orange-200">{experiment.status}</span>
+                </div>
+                <p className="text-xs leading-6 text-slate-300">{experiment.detail}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div className="desk-panel p-5 md:col-span-4">
+          <p className="mb-3 text-xs uppercase tracking-[0.24em] text-slate-400">
+            Tiny Ideas
+          </p>
+          <ul className="space-y-3 text-sm text-slate-200">
+            {tinyIdeas.slice(0, 4).map((idea) => (
+              <li key={idea} className="rounded-lg border border-white/10 bg-white/[0.02] p-3">
+                {idea}
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div className="desk-panel p-5 md:col-span-3">
+          <p className="mb-3 text-xs uppercase tracking-[0.24em] text-slate-400">
+            Failure Log
+          </p>
+          <ul className="space-y-2 text-xs leading-6 text-slate-300">
+            {failureLog.map((item) => (
+              <li key={item} className="rounded-md border border-red-300/20 bg-red-500/5 p-2.5">
+                {item}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section className="mx-auto mt-12 max-w-6xl px-4 md:px-6">
+        <p className="mb-4 text-xs uppercase tracking-[0.24em] text-slate-400">
+          Rooms / Side Quests
+        </p>
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {deskRooms.map((room, index) => (
+            <Link
+              key={room.title}
+              href={room.href}
+              className={`desk-note ${index % 2 === 0 ? "desk-note-tilt-a" : "desk-note-tilt-b"}`}
+            >
+              <p className="mb-2 text-3xl">{room.icon}</p>
+              <h3 className="mb-2 text-base font-semibold text-slate-100">{room.title}</h3>
+              <p className="text-sm leading-6 text-slate-300">{room.desc}</p>
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      <section
+        id="about-room"
+        className="mx-auto mt-12 max-w-6xl px-4 pb-10 md:px-6"
+      >
+        <div className="desk-panel p-6">
+          <p className="mb-2 text-xs uppercase tracking-[0.24em] text-slate-400">
+            About / Bookmarks Shelf
+          </p>
+          <p className="mb-5 max-w-3xl text-sm leading-7 text-slate-300">
+            我希望这个站点像一个长期开放的工作室：可以记录未完成、展示失败、保留试验过程，
+            而不是只呈现“完成品”。欢迎从任何房间进入。
+          </p>
+          <div className="grid gap-3 md:grid-cols-3">
+            {bookmarkShelf.map((bookmark) => (
+              <a
+                key={bookmark.title}
+                href={bookmark.href}
+                target="_blank"
+                rel="noreferrer"
+                className="rounded-xl border border-white/15 bg-white/[0.03] p-4 transition hover:border-white/35 hover:bg-white/[0.06]"
+              >
+                <h3 className="mb-1 text-sm font-semibold text-slate-100">
+                  {bookmark.title}
+                </h3>
+                <p className="text-xs leading-6 text-slate-300">{bookmark.note}</p>
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
     </main>
   );
 }

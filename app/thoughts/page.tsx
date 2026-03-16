@@ -1,68 +1,52 @@
 import type { Metadata } from "next";
+import Link from "next/link";
+import ArticlePreviewCard from "@/components/studio/ArticlePreviewCard";
+import RandomThoughtButton from "@/components/studio/RandomThoughtButton";
+import {
+  thinkingSignals,
+  thoughtArticles,
+  tinyIdeas,
+} from "@/lib/studio-content";
 
-export const metadata: Metadata = { title: "碎片感受 - Double's Blog" };
-
-const fragments = [
-  {
-    title: "无所谓",
-    content: `人生啊
-无非就是走一段路
-磕磕绊绊地走
-踉踉跄跄地走
-有时咕咚一下摔到地上
-也不用着急着起身
-不用假装潇洒拍拍灰尘
-真伤了也可以打个急救电话
-喊一声身边的亲朋或陌生人
-总能熬到痊愈
-然后再度启程
-如若不幸伤在了荒野
-与这世界断了联
-那就所幸平静地闭上眼
-确切地感知这就是走过的所有路
-也再也不受那未知的终点困扰
-当真是无所谓了`,
-  },
-  {
-    content:
-      "石路旁边的草丛里，被踩出一条光秃秃的新路，可见原来的小路多么拥挤，一米宽小小的路要承载行人、自行车、电动车的双向通行，逼得行人在草丛里踏出来一条新的土路",
-  },
-  {
-    content:
-      "小镇青年有这么强的消费力，大概是他们不用存钱买房，生存花销又不大，反而更容易豪掷。",
-  },
-  {
-    content:
-      "我的一生，不是追求从贫穷到富有的底气，是说出一句句没什么大不了的底气",
-  },
-];
+export const metadata: Metadata = { title: "Archive Room · 碎片感受" };
 
 export default function ThoughtsPage() {
   return (
-    <main className="max-w-3xl mx-auto px-6 py-12">
-      <h1 className="text-3xl font-bold mb-10 gradient-text inline-block">
-        碎片感受
-      </h1>
-      <div className="space-y-6">
-        {fragments.map((f, i) => (
-          <article
-            key={i}
-            className="glass rounded-2xl p-6 glass-hover animate-fade-in"
-          >
-            {f.title && (
-              <h2 className="text-lg font-semibold text-amber-300/90 mb-3">
-                {f.title}
-              </h2>
-            )}
-            <p className="text-slate-300 leading-relaxed whitespace-pre-line text-[15px]">
-              {f.content}
+    <main className="mx-auto max-w-6xl px-4 pb-14 pt-8 md:px-6 md:pt-10">
+      <header className="desk-panel mb-6 p-6 md:p-8">
+        <p className="mb-2 text-xs uppercase tracking-[0.24em] text-slate-400">
+          Archive Room / Thoughts
+        </p>
+        <h1 className="mb-3 text-3xl font-semibold text-sheen md:text-5xl">碎片感受</h1>
+        <p className="max-w-2xl text-sm leading-7 text-slate-300 md:text-base">
+          这里像档案抽屉，收藏那些不急着给答案、但值得反复回看的句子。
+        </p>
+        <div className="mt-5 grid gap-3 md:grid-cols-[1fr_220px]">
+          <RandomThoughtButton thoughts={thinkingSignals} />
+          <div className="rounded-xl border border-white/15 bg-white/[0.04] p-4">
+            <p className="mb-2 text-xs uppercase tracking-[0.18em] text-slate-400">
+              tiny ideas
             </p>
-          </article>
-        ))}
-      </div>
+            <p className="text-sm leading-7 text-slate-200">{tinyIdeas[0]}</p>
+          </div>
+        </div>
+      </header>
 
-      <footer className="mt-16 py-8 text-center text-slate-600 text-sm border-t border-white/5">
-        <p>Copyright &copy; 2024 Double All Rights Reserved.</p>
+      <section className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+        {thoughtArticles.map((article, index) => (
+          <ArticlePreviewCard
+            key={article.slug}
+            article={article}
+            tilt={index % 2 === 0 ? "a" : "b"}
+          />
+        ))}
+      </section>
+
+      <footer className="mt-12 flex flex-wrap items-center justify-center gap-3 border-t border-white/10 py-6 text-xs text-slate-500">
+        <span>“独立思考”不是口号，是长期练习。</span>
+        <Link href="/daily" className="text-cyan-200 transition hover:text-cyan-100">
+          去看日常观察 →
+        </Link>
       </footer>
     </main>
   );
